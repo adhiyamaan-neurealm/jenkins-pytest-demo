@@ -6,16 +6,13 @@ pipeline {
             steps {
                 bat '''
                     python -m venv .venv
-                    .venv\\Scripts\\activate.bat
-                    pip install --upgrade pip
-                    pip install -r requirements.txt
-                    pytest --junitxml=test-results.xml
+                    .venv\\Scripts\\python.exe -m pip install -r requirements.txt
+                    .venv\\Scripts\\pytest.exe --junitxml=test-results.xml
                 '''
             }
             post {
                 always {
-                    junit testResults: 'test-results.xml', allowEmptyResults: false
-                    bat 'rmdir /s /q .venv'
+                    junit 'test-results.xml'
                 }
             }
         }
